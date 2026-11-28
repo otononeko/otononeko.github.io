@@ -57,5 +57,87 @@
       
     <h3>Open Processing</h3>
     <iframe src="https://openprocessing.org/sketch/3072879/embed/" width="400" height="400"></iframe>
+    
+<h3>🐾 今日のおとちゃん猫占い</h3>
+
+<p>おとちゃんが今日の運勢を占うにゃ！</p>
+
+<button onclick="catFortune()">占ってにゃ！🐱</button>
+
+<div id="fortune">
+  <p>ボタンを押して運勢を占ってみてね！</p>
+</div>
+
+<style>
+  #fortune {
+    margin-top: 20px;
+    padding: 20px;
+    background-color: #fff0f5;
+    border-radius: 15px;
+    text-align: center;
+    color: #80566b;
+  }
+
+  #fortune h3 {
+    color: #e88ca8;
+  }
+
+  button {
+    background-color: #f4a7bd;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background-color: #e88ca8;
+  }
+</style>
+
+<script>
+  function catFortune() {
+    const fortunes = [
+      {
+        rank: "大吉 🐱",
+        message: "今日は最高の日！いっぱい遊ぶにゃ！",
+        item: "鹿肉"
+      },
+      {
+        rank: "中吉 🐾",
+        message: "のんびり過ごすと幸せがやってくるにゃ。",
+        item: "お気に入りの毛布"
+      },
+      {
+        rank: "小吉 🌷",
+        message: "新しいことに挑戦するといいことがあるにゃ！",
+        item: "ネズミのおもちゃ"
+      },
+      {
+        rank: "超大吉 😻",
+        message: "今日はみんなにかわいがってもらえる日！",
+        item: "ちゅーる"
+      },
+      {
+        rank: "猫吉 🐈",
+        message: "いっぱいジャンプすると運気アップにゃ！",
+        item: "キャットタワー"
+      }
+    ];
+
+    const random = Math.floor(Math.random() * fortunes.length);
+    const result = fortunes[random];
+
+    document.getElementById("fortune").innerHTML = `
+      <h3>✨ ${result.rank} ✨</h3>
+      <p>${result.message}</p>
+      <p>🎁 ラッキーアイテム：${result.item}</p>
+      <p>今日もおとちゃんと素敵な1日を！</p>
+    `;
+  }
+</script>
+
   </body>
 </html>
