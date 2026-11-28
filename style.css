@@ -1,99 +1,172 @@
 
-/* --------------------
-       全体
--------------------- */
+/* =========================
+      🌼 Theme
+========================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap');
 
 :root {
-  --theme-color: #e9cf83;
-  --theme-dark: #927849;
-  --theme-light: #fff5d9;
-  --background: #fffbee;
-  --text-color: #75674f;
-  --border-color: #f0e6cc;
+  --yellow: #f2dfa5;
+  --yellow-light: #fff5d9;
+  --cream: #fffdf5;
+  --brown: #806d50;
+  --brown-light: #a99573;
+  --border: #eee4cc;
+  --white: #ffffff;
 }
 
 * {
   box-sizing: border-box;
 }
 
-html, body {
-  width: 100%;
-  min-height: 100%;
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   margin: 0;
-  padding: 35px;
-  background: var(--background);
-  color: var(--text-color);
+  padding: 50px 20px;
+  background: #fff9eb;
+  color: var(--brown);
+
   font-family:
     "Zen Maru Gothic",
-    "M PLUS Rounded 1c",
     "Hiragino Maru Gothic ProN",
     sans-serif;
-  line-height: 1.9;
+
+  font-size: 15px;
+  line-height: 2;
   letter-spacing: 0.06em;
 }
 
-/* --------------------
-       見出し
--------------------- */
+/* =========================
+      Main Layout
+========================= */
 
-h1, h2, h3 {
-  color: var(--theme-dark);
-  font-weight: 700;
-  letter-spacing: 0.08em;
+body > * {
+  max-width: 850px;
+  margin-left: auto;
+  margin-right: auto;
 }
+
+/* =========================
+      Main Title
+========================= */
 
 h1 {
-  font-size: 2rem;
-  padding: 15px 20px;
-  background: var(--theme-light);
-  border-radius: 18px;
-  border: none;
+  background: var(--yellow-light);
+  color: var(--brown);
+
+  text-align: center;
+  font-size: 2.3rem;
+  letter-spacing: 0.15em;
+
+  padding: 30px 20px;
+  margin-bottom: 30px;
+
+  border: 2px solid var(--border);
+  border-radius: 30px;
+
+  box-shadow: 0 6px 15px rgba(140, 110, 60, 0.06);
 }
 
+h1::before {
+  content: "✿ ";
+  color: #d8b66c;
+}
+
+h1::after {
+  content: " ✿";
+  color: #d8b66c;
+}
+
+/* =========================
+      Profile Image
+========================= */
+
+img {
+  display: block;
+  width: 100%;
+  max-width: 450px;
+  height: auto;
+
+  margin: 25px auto 45px;
+
+  border-radius: 25px;
+  border: 7px solid var(--white);
+
+  box-shadow: 0 8px 22px rgba(130, 105, 65, 0.12);
+}
+
+/* =========================
+      Headings
+========================= */
+
 h2 {
-  font-size: 1.45rem;
-  padding: 8px 15px;
-  border-left: 5px solid var(--theme-color);
-  border-bottom: 2px dotted var(--border-color);
-  border-radius: 5px;
+  background: var(--yellow-light);
+  color: var(--brown);
+
+  padding: 12px 22px;
+  margin-top: 55px;
+  margin-bottom: 20px;
+
+  font-size: 1.5rem;
+  border-radius: 15px;
+
+  border-left: 6px solid var(--yellow);
+}
+
+h2::before {
+  content: "☁ ";
+  color: #c9a85e;
 }
 
 h3 {
-  font-size: 1.15rem;
-  padding-bottom: 8px;
-  border-bottom: 2px dotted var(--theme-color);
+  color: var(--brown);
+  font-size: 1.2rem;
+
+  margin-top: 40px;
+  margin-bottom: 15px;
+
+  padding: 8px 15px;
+
+  border-bottom: 2px dotted var(--yellow);
 }
 
-/* --------------------
-        リンク
--------------------- */
-
-a {
-  color: #b18c4e;
-  text-decoration: none;
-  transition: 0.3s;
-  border-bottom: 1px dotted #d9bd7c;
+h3::before {
+  content: "✧ ";
+  color: #d4b46e;
 }
 
-a:hover {
-  color: #d4a943;
-  border-bottom: 1px solid #d4a943;
+/* =========================
+      Paragraph
+========================= */
+
+p {
+  background: var(--cream);
+
+  padding: 18px 23px;
+  border-radius: 15px;
+
+  border: 1px solid var(--border);
+  margin-top: 10px;
 }
 
-/* --------------------
-        リスト
--------------------- */
+/* =========================
+      Lists
+========================= */
 
 ul {
   list-style: none;
-  padding-left: 5px;
+  padding: 10px 20px;
+
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: 18px;
 }
 
 li {
-  padding: 5px 0 5px 28px;
+  padding: 5px 5px 5px 28px;
   position: relative;
 }
 
@@ -101,94 +174,124 @@ li::before {
   content: "✿";
   position: absolute;
   left: 3px;
-  color: #d8b86c;
+  color: #d5b66e;
 }
 
-/* --------------------
-          表
--------------------- */
+/* =========================
+      Links
+========================= */
+
+a {
+  color: #aa8950;
+  text-decoration: none;
+
+  border-bottom: 1px dotted #d5bc83;
+
+  transition: 0.3s;
+}
+
+a:hover {
+  color: #d2a94e;
+  border-bottom: 1px solid #d2a94e;
+}
+
+/* =========================
+      Tables
+========================= */
 
 table {
   width: 100%;
-  border-spacing: 0;
-  border-collapse: separate;
-  border: 1px solid var(--border-color);
-  border-radius: 16px;
-  overflow: hidden;
-  background: #fffefa;
-  box-shadow: 0 5px 15px rgba(155, 125, 65, 0.07);
-}
 
-tr {
-  background: #fffefa;
+  border-collapse: separate;
+  border-spacing: 0;
+
+  background: var(--cream);
+
+  border: 1px solid var(--border);
+  border-radius: 18px;
+
+  overflow: hidden;
+
+  box-shadow: 0 5px 15px rgba(140, 110, 60, 0.05);
 }
 
 tr:nth-child(even) {
   background: #fff9e9;
 }
 
+th, td {
+  padding: 14px 18px;
+  text-align: left;
+
+  border-bottom: 1px solid var(--border);
+}
+
 th {
-  background: #f1dfae;
-  color: #806b45;
+  width: 30%;
+  background: #f5e8c5;
+  color: #806d50;
   font-weight: 700;
 }
 
-th, td {
-  border-bottom: 1px solid var(--border-color);
-  padding: 13px 16px;
-  text-align: left;
-}
-
+tr:last-child th,
 tr:last-child td {
   border-bottom: none;
 }
 
-/* --------------------
-        その他
--------------------- */
+/* =========================
+      Open Processing
+========================= */
 
-img {
-  max-width: 100%;
+iframe {
+  display: block;
+
+  width: 100%;
+  max-width: 450px;
+  aspect-ratio: 1 / 1;
   height: auto;
-  border-radius: 18px;
+
+  margin: 20px auto;
+
+  border: 7px solid var(--white);
+  border-radius: 22px;
+
+  box-shadow: 0 6px 20px rgba(130, 105, 65, 0.12);
 }
 
-hr {
-  border: none;
-  border-top: 2px dotted #e9d8ad;
-  margin: 30px 0;
-}
-
-blockquote {
-  margin: 20px 0;
-  padding: 18px 22px;
-  background: #fff5d9;
-  border-left: 5px solid #e9cf83;
-  border-radius: 5px 16px 16px 5px;
-}
-
-/* --------------------
-       スマホ対応
--------------------- */
+/* =========================
+      Responsive
+========================= */
 
 @media (max-width: 600px) {
+
   body {
-    padding: 18px;
+    padding: 25px 15px;
+    font-size: 14px;
   }
 
   h1 {
-    font-size: 1.5rem;
+    font-size: 1.7rem;
+    padding: 22px 10px;
   }
 
   h2 {
-    font-size: 1.2rem;
+    font-size: 1.3rem;
   }
 
-  table {
-    font-size: 0.85rem;
+  h3 {
+    font-size: 1.1rem;
   }
 
   th, td {
-    padding: 9px;
+    padding: 10px;
+    font-size: 0.85rem;
+  }
+
+  th {
+    width: 35%;
   }
 }
+
+
+
+
